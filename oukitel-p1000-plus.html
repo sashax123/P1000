@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Oukitel P1000 Plus</title>
+<style>
+:root{--bg:#0e1116;--card:#171c24;--card2:#1e2530;--line:#2a3340;--tx:#e8edf3;--mut:#8b97a8;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5d5d;--acc:#4da3ff;--in:#ffd34d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+h1{font-size:16px;margin:0;flex:1;font-weight:600}
+h1 small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
+.pill.on{background:rgba(61,220,132,.15);color:var(--ok)}
+.pill.demo{background:rgba(255,176,32,.15);color:var(--warn)}
+button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#04121f;font-weight:600}
+button.d{background:transparent;color:var(--bad);border-color:rgba(255,93,93,.4)}
+button:active{opacity:.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.card h2{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:var(--card2);border-radius:12px;padding:10px 12px}
+.m b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.m span{font-size:12px;color:var(--mut)}
+.m.in b{color:var(--in)}
+.ring{display:flex;align-items:center;gap:18px}
+.ring svg{width:130px;height:130px;flex:none}
+.ring .t b{font-size:15px}
+.ring .t div{color:var(--mut);margin-top:4px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{flex:1}.row .n small{display:block;color:var(--mut);font-size:12px}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;background:#39424f;flex:none;transition:.2s;border:0;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:25px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(23,28,36,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px}
+.tabs button{border:0;background:transparent;color:var(--mut);padding:8px 2px;font-size:12px;border-radius:10px}
+.tabs button.a{color:var(--acc);background:rgba(77,163,255,.1)}
+.tabs button i{display:block;font-style:normal;font-size:18px}
+section{display:none}section.a{display:block}
+canvas{width:100%;height:230px;display:block;background:var(--card2);border-radius:12px}
+canvas.h{height:90px}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+.banner{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);color:var(--warn);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:13px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{color:var(--mut);font-weight:500;text-align:left;padding:4px 3px}
+.tbl td{padding:3px}
+.tbl input,.tbl select{padding:6px 5px;font-size:12px;border-radius:8px}
+.tbl td:first-child{font-size:12px;color:var(--tx);min-width:84px}
+pre{background:#0a0d12;border:1px solid var(--line);border-radius:12px;padding:10px;font:11px/1.5 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--tx)}
+.chk input{width:auto}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b3441;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:9;max-width:90%;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+.toast.s{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Oukitel P1000 Plus<small id="devname">не підключено</small></h1>
+  <span class="pill" id="pill">офлайн</span>
+  <button class="p" id="btnConn">Підключити</button>
+</div></header>
+
+<div class="wrap" id="bnrWrap"></div>
+
+<main class="wrap">
+<!-- ГОЛОВНА -->
+<section id="s-home" class="a">
+  <div class="card">
+    <div class="ring">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2a3340" stroke-width="12"/>
+        <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#3ddc84" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327" transform="rotate(-90 60 60)"/>
+        <text id="socTxt" x="60" y="68" text-anchor="middle" fill="#e8edf3" font-size="26" font-weight="700">--</text></svg>
+      <div class="t"><b id="stat">—</b><div id="remTxt">—</div><div id="tempTxt"></div></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="m in"><b id="vInW">--</b><span>Вхід, Вт</span></div>
+    <div class="m"><b id="vOutW">--</b><span>Загальний вихід, Вт</span></div>
+    <div class="m"><b id="vAcW">--</b><span>AC, Вт</span></div>
+    <div class="m"><b id="vDcW">--</b><span>DC 12 В, Вт</span></div>
+    <div class="m"><b id="vUsbW">--</b><span>USB, Вт</span></div>
+    <div class="m in"><b id="vInV">--</b><span>Вхідна напруга, В</span></div>
+  </div>
+  <div class="card"><h2>Швидке керування</h2><div id="quick"></div></div>
+</section>
+
+<!-- ВХІД -->
+<section id="s-in">
+  <div class="card">
+    <h2>Вхідна напруга (заряджання)</h2>
+    <div class="grid" style="margin-bottom:10px">
+      <div class="m in"><b id="iV">--</b><span>Діюча напруга, В</span></div>
+      <div class="m"><b id="iVp">--</b><span>Амплітуда, В</span></div>
+      <div class="m"><b id="iHz">--</b><span>Частота, Гц</span></div>
+      <div class="m"><b id="iA">--</b><span>Струм (P/V), А</span></div>
+    </div>
+    <canvas id="sine"></canvas>
+    <div class="note">Синусоїда розрахована за виміряними значеннями напруги й частоти: станція передає числа, а не форму хвилі, тож це візуалізація, а не осцилограф.</div>
+  </div>
+  <div class="card"><h2>Напруга за останні 2 хвилини</h2><canvas id="hist" class="h"></canvas>
+    <div class="note" id="histNote"></div></div>
+</section>
+
+<!-- КЕРУВАННЯ -->
+<section id="s-ctl">
+  <div class="card"><h2>Виходи та режими</h2><div id="ctl"></div></div>
+  <div class="note">Для справжньої станції кожному перемикачу потрібна команда у вкладці «Протокол». У демо-режимі все працює без неї.</div>
+</section>
+
+<!-- ПРОТОКОЛ -->
+<section id="s-pro">
+  <div class="card">
+    <h2>Підключення</h2>
+    <label>Початок імені пристрою (фільтр; порожньо — показати всі)</label>
+    <input id="c_name" placeholder="напр. OUKITEL">
+    <label>UUID сервісу</label>
+    <input id="c_service" placeholder="напр. 0xFFE0 або повний 128-бітний">
+    <label>UUID характеристики сповіщень (notify)</label>
+    <input id="c_notify" placeholder="напр. 0xFFE1">
+    <label>UUID характеристики запису (write)</label>
+    <input id="c_write" placeholder="напр. 0xFFE2 (може збігатись із notify)">
+    <label>Додаткові UUID сервісів для виявлення (через кому)</label>
+    <input id="c_extra" placeholder="якщо сервіс невідомий — додайте кандидатів">
+    <div class="chk"><input type="checkbox" id="c_explore"><span>Режим дослідження: підписатись на всі характеристики з notify</span></div>
+    <div class="note">Правильні UUID можна побачити у застосунку nRF Connect (iPhone), підключившись до станції. Web Bluetooth бачить лише ті сервіси, UUID яких указано тут або в списку кандидатів.</div>
+  </div>
+
+  <div class="card">
+    <h2>Розбір вхідних кадрів</h2>
+    <label>Заголовок кадру (hex, необов'язково: приймати лише кадри, що починаються з нього)</label>
+    <input id="c_header" placeholder="напр. A5 5A">
+    <table class="tbl" id="fmap"><thead><tr><th>Поле</th><th>Зсув</th><th>Байт</th><th>Порядок</th><th>Знак</th><th>Множник</th></tr></thead><tbody></tbody></table>
+    <div class="note">Зсув рахується від 0. Порожній зсув — поле не використовується. Приклад: напруга 2301 у двох байтах big-endian з множником 0.1 дає 230.1 В.</div>
+    <label>Номінальна частота мережі, Гц (якщо станція її не передає)</label>
+    <input id="c_freq" type="number" value="50">
+  </div>
+
+  <div class="card">
+    <h2>Команди керування (hex)</h2>
+    <label>Контрольна сума, що дописується до команд</label>
+    <select id="c_crc"><option value="none">немає</option><option value="crc16">CRC16 Modbus</option><option value="sum8">сума байтів (1 байт)</option></select>
+    <table class="tbl" id="cmap"><thead><tr><th>Функція</th><th>Увімк.</th><th>Вимк.</th><th>Стан: зсув</th><th>Маска</th></tr></thead><tbody></tbody></table>
+    <div class="note">Стан (зсув і маска hex) потрібен, щоб перемикач відображав справжній стан зі станції. Без нього перемикач змінюється одразу після відправки.</div>
+  </div>
+
+  <div class="card">
+    <h2>Журнал обміну</h2>
+    <pre id="log">Тут з'являтимуться пакети RX/TX у hex.</pre>
+    <div class="btns"><button id="logCopy">Копіювати</button><button id="logClear">Очистити</button></div>
+    <label>Надіслати вручну (hex)</label>
+    <input id="manual" placeholder="напр. 01 03 00 00 00 0A">
+    <div class="btns"><button id="manualSend">Надіслати</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Налаштування</h2>
+    <textarea id="cfgJson" rows="6"></textarea>
+    <div class="btns"><button id="cfgExp">Показати</button><button id="cfgImp">Застосувати</button><button class="d" id="cfgReset">Скинути</button></div>
+  </div>
+</section>
+</main>
+
+<nav class="tabs"><div class="wrap">
+  <button class="a" data-t="home"><i>🔋</i>Станція</button>
+  <button data-t="in"><i>∿</i>Вхід</button>
+  <button data-t="ctl"><i>⚙️</i>Керування</button>
+  <button data-t="pro"><i>🔌</i>Протокол</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const FIELDS=[["soc","Заряд, %"],["rem","Залишок часу, хв"],["inW","Вхід, Вт"],["outW","Вихід, Вт"],["acW","AC, Вт"],["dcW","DC, Вт"],["usbW","USB, Вт"],["temp","Темп., °C"],["inV","Вх. напруга, В"],["inHz","Частота, Гц"]];
+const CTRL=[["ac","AC розетки","Змінна напруга 230 В"],["dc","DC 12 В","Автомобільний порт і DC-виходи"],["usb","USB","USB-A та USB-C"],["light","Ліхтар","Постійне світло"],["sos","Ліхтар SOS","Сигнал SOS"],["beep","Звук","Сигнали станції"],["eco","ECO-режим","Автовимкнення при малому навантаженні"]];
+const QUICK=["ac","dc","usb","light"];
+const COMMON_SVC=[0xFFE0,0xFFF0,0xFF00,0xFF01,0xFE00,0xAE00,0xFFD0,0xFFE5,0x180A,0x180F,"6e400001-b5a0-f393-e0a9-e50e24dcca9e"];
+
+function defCfg(){
+  const f={};FIELDS.forEach(([k])=>f[k]={o:null,l:2,e:"be",s:false,k:1});
+  const c={};CTRL.forEach(([k])=>c[k]={on:"",off:"",so:null,sm:"01"});
+  return {name:"",service:"",notify:"",write:"",extra:"",explore:false,header:"",crc:"none",freq:50,fields:f,ctrl:c};
+}
+let cfg=defCfg();
+try{const s=localStorage.getItem("p1000cfg");if(s)cfg=merge(defCfg(),JSON.parse(s));}catch(e){}
+function merge(a,b){for(const k in b){if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&a[k])merge(a[k],b[k]);else a[k]=b[k];}return a;}
+function save(){try{localStorage.setItem("p1000cfg",JSON.stringify(cfg));}catch(e){}}
+
+const V={},S={},D={grid:true};
+FIELDS.forEach(([k])=>V[k]=null);CTRL.forEach(([k])=>S[k]=false);
+let mode="off",dev=null,wch=null,logLines=[],hist=[];
+
+/* ---------- утиліти ---------- */
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("s"),2800);}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join(" ").toUpperCase();
+function h2b(s){s=(s||"").replace(/0x/gi,"").replace(/[^0-9a-f]/gi,"");if(s.length%2)throw new Error("непарна кількість hex-цифр");const o=new Uint8Array(s.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(s.substr(i*2,2),16);return o;}
+function crc16(b){let c=0xFFFF;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c&1?(c>>1)^0xA001:c>>1;}return c;}
+function withCrc(b){if(cfg.crc==="crc16"){const c=crc16(b);return Uint8Array.from([...b,c&255,c>>8]);}if(cfg.crc==="sum8"){return Uint8Array.from([...b,b.reduce((a,x)=>a+x,0)&255]);}return b;}
+function nu(u){u=(u||"").trim().toLowerCase();if(!u)return null;if(/^(0x)?[0-9a-f]{4}$/.test(u))return parseInt(u.replace("0x",""),16);if(/^(0x)?[0-9a-f]{8}$/.test(u))return parseInt(u.replace("0x",""),16);return u;}
+function log(s){const t=new Date().toLocaleTimeString("uk-UA",{hour12:false});logLines.push(t+"  "+s);if(logLines.length>250)logLines.shift();const e=$("#log");e.textContent=logLines.join("\n");e.scrollTop=e.scrollHeight;}
+const fmt=(v,d=0)=>v==null||isNaN(v)?"--":(+v).toFixed(d);
+
+/* ---------- розбір кадрів ---------- */
+function readField(b,f){
+  if(f.o==null||f.o===""||isNaN(f.o))return null;
+  const o=+f.o,l=+f.l;if(o+l>b.length)return null;
+  const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  let v;
+  if(l===1)v=f.s?dv.getInt8(o):dv.getUint8(o);
+  else if(l===2)v=f.s?dv.getInt16(o,f.e==="le"):dv.getUint16(o,f.e==="le");
+  else v=f.s?dv.getInt32(o,f.e==="le"):dv.getUint32(o,f.e==="le");
+  return v*(+f.k||1);
+}
+function parse(b){
+  if(cfg.header){try{const h=h2b(cfg.header);for(let i=0;i<h.length;i++)if(b[i]!==h[i])return;}catch(e){}}
+  FIELDS.forEach(([k])=>{const v=readField(b,cfg.fields[k]);if(v!=null)V[k]=v;});
+  CTRL.forEach(([k])=>{const c=cfg.ctrl[k];if(c.so==null||c.so==="")return;const o=+c.so;if(o>=b.length)return;const m=parseInt(c.sm||"01",16)||1;S[k]=(b[o]&m)!==0;});
+  render();
+}
+
+/* ---------- Bluetooth ---------- */
+function svcList(){
+  const l=[...COMMON_SVC];
+  const a=nu(cfg.service);if(a!=null)l.push(a);
+  (cfg.extra||"").split(/[\s,;]+/).forEach(x=>{const u=nu(x);if(u!=null)l.push(u);});
+  return l;
+}
+async function connect(){
+  if(!navigator.bluetooth){toast("Web Bluetooth недоступний. Відкрийте сторінку в Bluefy.");return;}
+  try{
+    const o={optionalServices:svcList()};
+    if(cfg.name)o.filters=[{namePrefix:cfg.name}];else o.acceptAllDevices=true;
+    dev=await navigator.bluetooth.requestDevice(o);
+    dev.addEventListener("gattserverdisconnected",()=>{log("Роз'єднано");setMode("off");});
+    log("Підключення до "+(dev.name||dev.id)+"…");
+    const srv=await dev.gatt.connect();
+    let svcs=[];try{svcs=await srv.getPrimaryServices();}catch(e){log("Сервіси: "+e.message);}
+    let nch=null;wch=null;
+    for(const s of svcs){
+      let chs=[];try{chs=await s.getCharacteristics();}catch(e){continue;}
+      log("Сервіс "+s.uuid);
+      for(const c of chs){
+        const p=Object.keys(c.properties).filter(k=>c.properties[k]).join(",");
+        log("  "+c.uuid+" ["+p+"]");
+        const isN=nu(cfg.notify)!=null&&sameUuid(c.uuid,nu(cfg.notify));
+        const isW=nu(cfg.write)!=null&&sameUuid(c.uuid,nu(cfg.write));
+        if(isW)wch=c;
+        if(isN)nch=c;
+        if((isN||cfg.explore)&&(c.properties.notify||c.properties.indicate)){
+          try{await c.startNotifications();c.addEventListener("characteristicvaluechanged",onNote);log("  підписано "+c.uuid.slice(0,8));}catch(e){log("  підписка не вдалась: "+e.message);}
+        }
+      }
+    }
+    if(!nch&&!cfg.explore)toast("Підключено, але характеристику notify не знайдено. Перегляньте журнал.");
+    if(!wch&&nu(cfg.write)==null&&nch)wch=nch;
+    $("#devname").textContent=dev.name||"пристрій без імені";
+    setMode("live");toast("Підключено");
+  }catch(e){log("Помилка: "+e.message);if(e.name!=="NotFoundError")toast("Не вдалось підключитись: "+e.message);}
+}
+function sameUuid(full,n){const f=full.toLowerCase();if(typeof n==="number")return f.startsWith(n.toString(16).padStart(8,"0"));return f===n;}
+function onNote(e){const dv=e.target.value;const b=new Uint8Array(dv.buffer,dv.byteOffset,dv.byteLength);log("RX "+e.target.uuid.slice(4,8)+"  "+hex(b));parse(b);}
+async function send(bytes){
+  if(!wch){toast("Не знайдено характеристику запису (write)");return false;}
+  try{
+    const b=withCrc(bytes);
+    if(wch.properties.writeWithoutResponse)await wch.writeValueWithoutResponse(b);else await wch.writeValue(b);
+    log("TX "+hex(b));return true;
+  }catch(e){log("TX помилка: "+e.message);toast("Не вдалось надіслати: "+e.message);return false;}
+}
+function disconnect(){if(dev&&dev.gatt.connected)dev.gatt.disconnect();setMode("off");}
+
+/* ---------- Демо ---------- */
+let demoT=null;
+function startDemo(){
+  setMode("demo");
+  Object.assign(S,{ac:true,dc:false,usb:true,light:false,sos:false,beep:true,eco:false});
+  V.soc=47;D.grid=true;demoTick();
+  demoT=setInterval(demoTick,1000);
+}
+function stopDemo(){clearInterval(demoT);demoT=null;}
+function demoTick(){
+  const t=Date.now()/1000;
+  V.inHz=D.grid?50+0.05*Math.sin(t/9):0;
+  V.inV=D.grid?229+3*Math.sin(t/7)+(Math.random()-.5)*.8:0;
+  V.inW=D.grid?Math.max(0,800+70*Math.sin(t/5)+(Math.random()-.5)*20):0;
+  V.acW=S.ac?300+40*Math.sin(t/3)+Math.random()*6:0;
+  V.dcW=S.dc?42+Math.random()*3:0;
+  V.usbW=S.usb?18+Math.random()*2:0;
+  V.outW=V.acW+V.dcW+V.usbW+(S.light?3:0)+(S.sos?3:0);
+  V.soc=Math.min(100,Math.max(0,V.soc+(V.inW-V.outW)/1024/3600*100*8));
+  const net=V.inW-V.outW,cap=1024;
+  V.rem=net>5?(100-V.soc)/100*cap/net*60:(V.outW>1?V.soc/100*cap/V.outW*60:null);
+  V.temp=31+V.outW/80+(D.grid?V.inW/160:0);
+  render();
+}
+
+/* ---------- Режими ---------- */
+function setMode(m){
+  if(m!=="demo")stopDemo();
+  mode=m;
+  const p=$("#pill"),b=$("#btnConn");
+  p.className="pill"+(m==="live"?" on":m==="demo"?" demo":"");
+  p.textContent=m==="live"?"підключено":m==="demo"?"демо":"офлайн";
+  b.textContent=m==="off"?"Підключити":"Відключити";
+  b.className=m==="off"?"p":"";
+  if(m==="off"){FIELDS.forEach(([k])=>V[k]=null);$("#devname").textContent="не підключено";}
+  if(m==="demo")$("#devname").textContent="симуляція";
+  renderBanner();render();
+}
+function renderBanner(){
+  let h="";
+  if(!navigator.bluetooth)h+='<div class="banner">Цей браузер не підтримує Web Bluetooth. На iPhone відкрийте сторінку в застосунку Bluefy. Демо-режим працює скрізь.</div>';
+  if(mode==="off")h+='<div class="btns" style="margin:12px 0"><button id="btnDemo">Запустити демо</button></div>';
+  if(mode==="demo")h+='<div class="chk" style="margin:12px 0"><input type="checkbox" id="gridChk" '+(D.grid?"checked":"")+'><span>Мережа підключена (джерело заряджання)</span></div>';
+  $("#bnrWrap").innerHTML=h;
+  const bd=$("#btnDemo");if(bd)bd.onclick=startDemo;
+  const gc=$("#gridChk");if(gc)gc.onchange=e=>{D.grid=e.target.checked;};
+}
+
+/* ---------- Керування ---------- */
+async function toggle(k){
+  const want=!S[k];
+  if(mode==="demo"){S[k]=want;if(k==="light"&&want)S.sos=false;if(k==="sos"&&want)S.light=false;demoTick();return;}
+  if(mode!=="live"){toast("Спершу підключіться або запустіть демо");return;}
+  const c=cfg.ctrl[k],cmd=want?c.on:c.off;
+  if(!cmd){toast("Не задана команда «"+(want?"увімк.":"вимк.")+"» для "+CTRL.find(x=>x[0]===k)[1]+" (вкладка Протокол)");return;}
+  let b;try{b=h2b(cmd);}catch(e){toast("Помилка hex: "+e.message);return;}
+  if(await send(b)&&(c.so==null||c.so==="")){S[k]=want;render();}
+}
+function ctlRow(k,name,sub){
+  return '<div class="row"><div class="n">'+name+(sub?'<small>'+sub+'</small>':'')+'</div><button class="sw'+(S[k]?" on":"")+'" data-k="'+k+'" aria-label="'+name+'"></button></div>';
+}
+function buildCtl(){
+  $("#ctl").innerHTML=CTRL.map(([k,n,s])=>ctlRow(k,n,s)).join("");
+  $("#quick").innerHTML=QUICK.map(k=>{const c=CTRL.find(x=>x[0]===k);return ctlRow(k,c[1]);}).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".sw");if(b)toggle(b.dataset.k);});
+
+/* ---------- Відображення ---------- */
+function render(){
+  const soc=V.soc;
+  $("#socTxt").textContent=soc==null?"--":Math.round(soc)+"%";
+  $("#arc").setAttribute("stroke-dasharray",(soc==null?0:soc/100*327)+" 327");
+  $("#arc").setAttribute("stroke",soc==null?"#2a3340":soc<20?"#ff5d5d":soc<40?"#ffb020":"#3ddc84");
+  const chg=V.inW>5&&V.inW>(V.outW||0);
+  $("#stat").textContent=V.inW==null?"Немає даних":chg?"Заряджається":V.inW>5?"Вхід підключено":(V.outW>1?"Розряджається":"Очікування");
+  let rem="—";if(V.rem!=null&&V.rem>0){const h=Math.floor(V.rem/60),m=Math.round(V.rem%60);rem=(chg?"До повного: ":"Залишилось: ")+(h?h+" год ":"")+m+" хв";}
+  $("#remTxt").textContent=rem;
+  $("#tempTxt").textContent=V.temp!=null?"Температура: "+fmt(V.temp,0)+" °C":"";
+  $("#vInW").textContent=fmt(V.inW);$("#vOutW").textContent=fmt(V.outW);$("#vAcW").textContent=fmt(V.acW);
+  $("#vDcW").textContent=fmt(V.dcW);$("#vUsbW").textContent=fmt(V.usbW);$("#vInV").textContent=fmt(V.inV,1);
+  const f=V.inHz>0?V.inHz:(V.inV>0?+cfg.freq:null);
+  $("#iV").textContent=fmt(V.inV,1);$("#iVp").textContent=V.inV!=null?fmt(V.inV*Math.SQRT2,0):"--";
+  $("#iHz").textContent=fmt(f,2);$("#iA").textContent=(V.inV>20&&V.inW!=null)?fmt(V.inW/V.inV,2):"--";
+  document.querySelectorAll(".sw").forEach(b=>b.classList.toggle("on",!!S[b.dataset.k]));
+}
+
+/* ---------- Синусоїда ---------- */
+function drawSine(ts){
+  if(!$("#s-in").classList.contains("a"))return;
+  const c=$("#sine"),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);}
+  const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  const W=r.width,H=r.height,vmax=400,y=v=>H/2-v/vmax*(H/2-16);
+  g.clearRect(0,0,W,H);g.font="10px -apple-system,sans-serif";g.textBaseline="middle";
+  for(const v of [-300,-150,0,150,300]){
+    g.strokeStyle=v===0?"#3a4556":"#262e3a";g.lineWidth=1;g.beginPath();g.moveTo(34,y(v));g.lineTo(W,y(v));g.stroke();
+    g.fillStyle="#8b97a8";g.textAlign="right";g.fillText(v+"",30,y(v));
+  }
+  const f=V.inHz>0?V.inHz:(V.inV>0?+cfg.freq:0),vr=V.inV||0,vp=vr*Math.SQRT2;
+  const win=f>0?2/f:0.04,ph=(ts/1000)*Math.PI;
+  if(vp>5){
+    g.setLineDash([5,5]);g.strokeStyle="rgba(255,211,77,.45)";
+    for(const s of [1,-1]){g.beginPath();g.moveTo(34,y(s*vp));g.lineTo(W,y(s*vp));g.stroke();}
+    g.setLineDash([]);g.fillStyle="#ffd34d";g.textAlign="left";g.fillText("±"+vp.toFixed(0)+" В",40,y(vp)-8);
+  }
+  g.strokeStyle=vp>5?"#ffd34d":"#5b6676";g.lineWidth=2.2;g.beginPath();
+  for(let x=34;x<=W;x+=2){const t=(x-34)/(W-34)*win;const v=vp>5?vp*Math.sin(2*Math.PI*f*t+ph):0;x===34?g.moveTo(x,y(v)):g.lineTo(x,y(v));}
+  g.stroke();
+  g.fillStyle="#8b97a8";g.textAlign="center";g.textBaseline="alphabetic";
+  g.fillText("0 мс",48,H-3);g.fillText((win*500).toFixed(0)+" мс",W/2+17,H-3);g.fillText((win*1000).toFixed(0)+" мс",W-18,H-3);
+  if(vp<=5){g.fillStyle="#8b97a8";g.textAlign="center";g.font="13px -apple-system,sans-serif";g.fillText("Немає вхідної напруги",W/2,H/2-14);}
+  requestAnimationFrame(drawSine);
+}
+function drawHist(){
+  const c=$("#hist"),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(r.width===0)return;
+  if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);}
+  const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  const W=r.width,H=r.height;g.clearRect(0,0,W,H);
+  const d=hist.filter(v=>v!=null);
+  if(d.length<2){$("#histNote").textContent="Недостатньо даних";return;}
+  const mn=Math.min(...d)-2,mx=Math.max(...d)+2,y=v=>H-6-(v-mn)/(mx-mn)*(H-12);
+  g.strokeStyle="#4da3ff";g.lineWidth=2;g.beginPath();
+  hist.forEach((v,i)=>{const x=i/(120-1)*W;if(v==null)return;i===0||hist[i-1]==null?g.moveTo(x,y(v)):g.lineTo(x,y(v));});g.stroke();
+  $("#histNote").textContent="Мін. "+Math.min(...d).toFixed(1)+" В · макс. "+Math.max(...d).toFixed(1)+" В";
+}
+setInterval(()=>{hist.push(mode==="off"?null:V.inV);if(hist.length>120)hist.shift();if($("#s-in").classList.contains("a"))drawHist();},1000);
+
+/* ---------- Вкладки ---------- */
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("a",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("a",s.id==="s-"+b.dataset.t));
+  window.scrollTo(0,0);
+  if(b.dataset.t==="in"){requestAnimationFrame(drawSine);drawHist();}
+});
+
+/* ---------- Форма протоколу ---------- */
+function buildProto(){
+  ["name","service","notify","write","extra","header","freq"].forEach(k=>{const e=$("#c_"+k);e.value=cfg[k];e.oninput=()=>{cfg[k]=k==="freq"?(+e.value||50):e.value;save();};});
+  $("#c_explore").checked=!!cfg.explore;$("#c_explore").onchange=e=>{cfg.explore=e.target.checked;save();};
+  $("#c_crc").value=cfg.crc;$("#c_crc").onchange=e=>{cfg.crc=e.target.value;save();};
+  const fb=$("#fmap tbody");fb.innerHTML="";
+  FIELDS.forEach(([k,n])=>{
+    const f=cfg.fields[k],tr=document.createElement("tr");
+    tr.innerHTML='<td>'+n+'</td><td><input data-p="o" type="number" min="0" value="'+(f.o??"")+'"></td>'+
+    '<td><select data-p="l"><option>1</option><option>2</option><option>4</option></select></td>'+
+    '<td><select data-p="e"><option value="be">BE</option><option value="le">LE</option></select></td>'+
+    '<td><select data-p="s"><option value="0">без</option><option value="1">зі зн.</option></select></td>'+
+    '<td><input data-p="k" type="number" step="any" value="'+f.k+'"></td>';
+    tr.querySelector('[data-p=l]').value=f.l;tr.querySelector('[data-p=e]').value=f.e;tr.querySelector('[data-p=s]').value=f.s?"1":"0";
+    tr.querySelectorAll("[data-p]").forEach(el=>el.oninput=()=>{
+      const p=el.dataset.p;
+      f[p]=p==="o"?(el.value===""?null:+el.value):p==="l"?+el.value:p==="s"?el.value==="1":p==="k"?(+el.value||1):el.value;save();
+    });
+    fb.appendChild(tr);
+  });
+  const cb=$("#cmap tbody");cb.innerHTML="";
+  CTRL.forEach(([k,n])=>{
+    const c=cfg.ctrl[k],tr=document.createElement("tr");
+    tr.innerHTML='<td>'+n+'</td><td><input data-p="on" value="'+c.on+'" placeholder="hex"></td><td><input data-p="off" value="'+c.off+'" placeholder="hex"></td>'+
+    '<td><input data-p="so" type="number" min="0" value="'+(c.so??"")+'"></td><td><input data-p="sm" value="'+c.sm+'"></td>';
+    tr.querySelectorAll("[data-p]").forEach(el=>el.oninput=()=>{const p=el.dataset.p;c[p]=p==="so"?(el.value===""?null:+el.value):el.value;save();});
+    cb.appendChild(tr);
+  });
+}
+$("#logClear").onclick=()=>{logLines=[];$("#log").textContent="";};
+$("#logCopy").onclick=async()=>{try{await navigator.clipboard.writeText(logLines.join("\n"));toast("Скопійовано");}catch(e){toast("Не вдалось скопіювати");}};
+$("#manualSend").onclick=async()=>{
+  if(mode!=="live"){toast("Спершу підключіться до станції");return;}
+  try{await send(h2b($("#manual").value));}catch(e){toast("Помилка hex: "+e.message);}
+};
+$("#cfgExp").onclick=()=>{$("#cfgJson").value=JSON.stringify(cfg,null,1);};
+$("#cfgImp").onclick=()=>{try{cfg=merge(defCfg(),JSON.parse($("#cfgJson").value));save();buildProto();toast("Застосовано");}catch(e){toast("Некоректний JSON");}};
+$("#cfgReset").onclick=()=>{if(confirm("Скинути всі налаштування протоколу?")){cfg=defCfg();save();buildProto();toast("Скинуто");}};
+$("#btnConn").onclick=()=>{if(mode==="off")connect();else disconnect();};
+
+buildCtl();buildProto();renderBanner();render();
+</script>
+</body>
+</html>
